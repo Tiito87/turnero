@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turnero Web</title>
+    <meta name="theme-color" content="#2563eb">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📅 Mi Turnero Online</h1>
+            <div class="header-controls">
+                <button id="refresh-btn" class="btn-icon" aria-label="Actualizar">🔄</button>
+            </div>
+            <p>Gestiona tus citas en tiempo real</p>
+        </header>
+
+        <main>
+            <div class="date-selector">
+                <label for="booking-date">Selecciona una fecha:</label>
+                <input type="date" id="booking-date">
+            </div>
+
+            <div id="loader" class="loader hidden"></div>
+
+            <div class="slots-container" id="slots-container">
+                <!-- Los turnos se generarán aquí -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Reserva -->
+    <div id="booking-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Reservar Turno</h2>
+            <p id="modal-time-display"></p>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="client-name">Nombre</label>
+                    <input type="text" id="client-name" required placeholder="Ej: Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label for="client-phone">Teléfono</label>
+                    <input type="tel" id="client-phone" required placeholder="Ej: 11 1234 5678">
+                </div>
+                <button type="submit" class="btn-primary" id="submit-btn">Confirmar Reserva</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
